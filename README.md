@@ -1,125 +1,112 @@
 # Ground Combat Systems Contract Analysis
 
-![DoD Contracts](https://img.shields.io/badge/Domain-Defense_Contracts-blue)
-![Python](https://img.shields.io/badge/Language-Python_3-green)
-![Data Analysis](https://img.shields.io/badge/Type-Data_Analysis-orange)
+![Python](https://img.shields.io/badge/Python-3.9%2B-blue) ![License](https://img.shields.io/badge/License-MIT-green) ![Status](https://img.shields.io/badge/Status-v1.0.0-brightgreen)
+
+![Vendor Concentration Risk](docs/assets/vendor-concentration.png)
 
 ## Overview
 
-This repository contains a comprehensive analysis of Department of Defense (DoD) ground combat systems contracts from FY2016-2020, focusing on three major platforms:
-
-- Abrams tank
-- Bradley fighting vehicle
-- Stryker combat vehicle
-
-The analysis uncovers spending patterns, vendor concentration, geographic distribution, and program lifecycle stages to identify risks and opportunities for improved acquisition planning.
+Analysis of Department of Defense contract spending on three ground combat systems (Abrams tank, Bradley fighting vehicle, Stryker combat vehicle) across FY2016–2020. The project identifies vendor concentration, geographic distribution patterns, program lifecycle characteristics, and acquisition risks to inform defense procurement strategy.
 
 ## Key Findings
 
-1. **High Vendor Concentration**: The top three vendors account for 85.9% of Abrams, 93.6% of Bradley, and 91.8% of Stryker program spending, creating significant single-source supplier risks.
+| Platform | Top-3 Vendor Share | Programs |
+|---|---|---|
+| Abrams | 50.4% | Main Battle Tank |
+| Bradley | 78.0% | Infantry Fighting Vehicle |
+| Stryker | 72.6% | Wheeled Combat Vehicle |
 
-2. **Geographic Concentration**: Michigan accounts for 71.4% of total program spending, with Sterling Heights alone receiving nearly $6.3 billion, posing substantial geographic risk.
+**Conclusions:**
+- Bradley and Stryker programs show high vendor concentration (>70%) among top three contractors, indicating single-source dependency risk.
+- Abrams platform exhibits lower concentration, suggesting more competitive vendor base or larger pool of approved suppliers.
+- Late-lifecycle programs (all three systems in sustainment/modernization phase) show distinct contracting patterns from new-start acquisitions, with >96% of awards as contract modifications.
+- Geographic spending clusters in contractor headquarters locations; geographic risk varies by platform.
 
-3. **Late Lifecycle Status**: All three systems are in the sustainment and modernization phase with high modification rates (>96%), requiring different contracting approaches from new systems acquisition.
+## Methodology
 
-4. **Budget Volatility**: All programs show high year-to-year budget volatility, complicating long-term planning for both DoD and vendors.
+The analysis follows a three-phase workflow:
 
-## Repository Contents
+1. **Data Preparation**: Load DoD contract data, standardize vendor names (fuzzy matching), classify contracts by program, handle missing values.
+2. **Exploratory Analysis**: Spending by fiscal year and vendor, vendor concentration metrics, geographic distribution, contracting office patterns.
+3. **Advanced Analysis**: Product/service code (PSC) breakdown, program lifecycle staging, vendor dependence and budget consistency risk quantification.
 
-- `gcsca.ipynb`: Jupyter notebook containing the full data analysis workflow organized in three phases:
-  - Phase 1: Data Exploration and Cleaning
-  - Phase 2: Exploratory Data Analysis 
-  - Phase 3: Advanced Analysis
-- `utils.py`: Python utility functions for data processing and visualization
-- `report.pdf`: Comprehensive report with findings and recommendations
+Results are reported at program and fiscal-year granularity. The dataset contains ~3,000–5,000 contract records per program per fiscal year.
 
-## Technologies Used
+## Project Structure
 
-- **Python 3.x** - Core programming language
-- **Pandas** - Data manipulation and analysis
-- **NumPy** - Numerical computing
-- **Matplotlib/Seaborn** - Data visualization
-- **RapidFuzz** - Fuzzy string matching for vendor name normalization
-
-## Getting Started
-
-### Prerequisites
-
-- Python 3.8+
-- Jupyter Notebook/Lab
-- Required Python packages:
-  - pandas
-  - numpy
-  - matplotlib
-  - seaborn
-  - rapidfuzz
-  - openpyxl (for Excel file handling)
-  
-### Data Requirements
-
-The analysis requires DoD contract data with the following structure:
-- Contract award information (fiscal year, award amount)
-- Vendor information
-- Program details
-- Geographic data (state, city)
-- Contracting office information
-
-### Installation
-
-```bash
-# Clone this repository
-git clone https://github.com/uehlingeric/ground-combat-systems-contract-analysis.git
-
-# Navigate to the project directory
-cd ground-combat-systems-contract-analysis
-
-# Install required packages
-pip install -r requirements.txt
-
-# Launch Jupyter Notebook
-jupyter notebook
+```
+.
+├── README.md                      # Overview and quickstart
+├── CHANGELOG.md                   # Version history
+├── Makefile                       # Task automation
+├── pyproject.toml                 # Dependencies (uv-managed)
+├── uv.lock                        # Locked versions
+├── src/gcsca/                     # Analysis utilities module
+│   ├── __init__.py
+│   └── utils.py                   # Data processing and visualization functions
+├── notebooks/                     # Analysis notebooks
+│   └── 01-analysis.ipynb          # Full three-phase workflow
+├── scripts/                       # Standalone scripts
+│   └── generate_hero_chart.py     # Vendor concentration visualization
+├── data/                          # Contract data (gitignored)
+│   ├── README.md                  # Data sourcing guide
+│   └── cleaned_ground_vehicles.csv # (not committed)
+├── docs/
+│   └── assets/                    # Charts, diagrams
+│       └── vendor-concentration.png
+└── .gitignore
 ```
 
-## Analysis Structure
+## Quickstart
 
-The analysis is structured in three phases:
+```bash
+git clone https://github.com/uehlingeric/ground-combat-systems-contract-analysis.git
+cd ground-combat-systems-contract-analysis
+make setup
+```
 
-### Phase 1: Data Exploration and Cleaning
-- Loading and initial exploration of the dataset
-- Standardizing column names and data types
-- Exploring distributions of fiscal years and award amounts
-- Classifying contracts by program (Abrams, Bradley, Stryker)
-- Normalizing vendor names using fuzzy matching
-- Handling missing values and data quality issues
+To reproduce the analysis, obtain contract data via FedBizOpps or USAspending.gov (see `data/README.md`), place the CSV at `data/cleaned_ground_vehicles.csv`, then:
 
-### Phase 2: Exploratory Data Analysis
-- Program-level spending analysis across fiscal years
-- Vendor concentration analysis and market share calculations
-- Geographic distribution of contracts at state and city levels
-- Contracting office/agency patterns and specialization
-- Contract modification rate analysis
+```bash
+uv run jupyter notebook notebooks/01-analysis.ipynb
+```
 
-### Phase 3: Advanced Analysis
-- Technology and Product Service Code (PSC) analysis
-- Program lifecycle assessment and future projections
-- Risk analysis (vendor dependence, budget consistency, supply chain)
+## Usage
 
-## Key Recommendations
+**Generate hero visualization:**
+```bash
+uv run scripts/generate_hero_chart.py
+```
 
-1. **Vendor Diversification Strategy**: Implement targeted contract awards to second and third-tier vendors to reduce extreme concentration risk.
+**Lint source code:**
+```bash
+make lint
+```
 
-2. **Geographic Risk Mitigation**: Incentivize contractors to develop additional production and maintenance capabilities in different regions.
+## Data
 
-3. **Lifecycle-Appropriate Contracting**: Adapt contracting approaches to match the late lifecycle phase of these systems.
+DoD contract data is not committed due to size and licensing. Public sources include:
 
-4. **Contract Modification Reduction**: Implement more rigorous upfront requirements analysis to reduce costly modifications.
+- **USAspending.gov** — comprehensive federal procurement database with filter/export
+- **FedBizOpps** — historical contract opportunities and awards
+- **FPDS-NG** — Federal Procurement Data System with detailed contract records
 
-5. **Data-Driven Decision Making**: Improve vendor data standardization and contract categorization.
+To use: download contract records for the three platforms (Abrams, Bradley, Stryker), standardize columns to match `cleaned_ground_vehicles.csv` schema, and place in `data/`.
+
+See `data/README.md` for required columns and sourcing guidance.
+
+## Requirements
+
+- Python ≥3.9
+- Dependencies listed in `pyproject.toml` (managed by uv)
+
+## Limitations
+
+- Analysis covers only FY2016–2020 (pre-2016 and post-2020 data not included).
+- Vendor name standardization via fuzzy matching; some vendor name variants may be grouped incorrectly.
+- "Unknown" program classification includes contracts with missing or ambiguous program identifiers.
+- Risk analysis is descriptive, not prescriptive; recommendations require additional policy and operational context.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Author
-
-Eric Uehling
+MIT © Eric Uehling. Built as a portfolio project; not accepting contributions.

@@ -1,0 +1,28 @@
+[project]
+name = "gcsca"
+version = "1.0.0"
+description = "Analysis of Department of Defense ground combat systems contracts"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.20",
+    "pandas>=1.3",
+    "matplotlib>=3.3",
+    "seaborn>=0.11",
+    "rapidfuzz>=2.0",
+    "openpyxl>=3.0",
+    "jupyter>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.5",
+]
+
+[tool.ruff]
+line-length = 99
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
