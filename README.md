@@ -109,4 +109,4 @@ See `data/README.md` for required columns and sourcing guidance.
 
 ## License
 
-MIT © Eric Uehling. Built as a portfolio project; not accepting contributions.
+MIT © Eric Uehling.
